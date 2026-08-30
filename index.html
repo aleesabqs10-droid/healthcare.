@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareFlow healthcare management dashboard">
+  <title>CareFlow — Healthcare Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">✚</span><span>CareFlow</span></a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#medicines">Medicines</a>
+      <a href="#records">Health Records</a>
+    </nav>
+    <button class="profile-mini" id="profileBtn"><span id="miniAvatar">A</span><span id="miniName">Alex Morgan</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div>
+        <span class="eyebrow">YOUR HEALTH, ORGANIZED</span>
+        <h1>Good health starts with <span>good habits.</span></h1>
+        <p>Manage appointments, medicines, health records and everyday wellness from one simple dashboard.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#appointments">Book an appointment</a>
+          <a class="btn secondary" href="#bmi">Check BMI</a>
+        </div>
+      </div>
+      <div class="health-orb">
+        <div class="pulse-ring"></div>
+        <div class="heart">♥</div>
+        <div class="orb-card"><strong>72</strong><small>BPM</small></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="icon teal">♥</div><div><span>Heart rate</span><strong>72 <small>BPM</small></strong><em>Normal range</em></div></article>
+      <article class="stat-card"><div class="icon blue">◒</div><div><span>Sleep</span><strong>7h 42m</strong><em>+18% this week</em></div></article>
+      <article class="stat-card"><div class="icon purple">⌁</div><div><span>Steps today</span><strong>6,842</strong><em>68% of goal</em></div></article>
+      <article class="stat-card"><div class="icon orange">◷</div><div><span>Next appointment</span><strong>Sep 04</strong><em>Dr. Sarah Lee · 10:30 AM</em></div></article>
+    </section>
+
+    <section class="section-grid">
+      <article class="panel" id="bmi">
+        <div class="panel-title"><div><span class="eyebrow">WELLNESS TOOL</span><h2>BMI Calculator</h2></div><span class="pill">Private</span></div>
+        <p class="muted">Enter your height and weight to estimate your Body Mass Index.</p>
+        <div class="form-grid">
+          <label>Height <div class="input-unit"><input id="height" type="number" min="50" max="250" placeholder="170"><span>cm</span></div></label>
+          <label>Weight <div class="input-unit"><input id="weight" type="number" min="10" max="500" placeholder="65"><span>kg</span></div></label>
+        </div>
+        <button class="btn primary full" id="bmiBtn">Calculate BMI</button>
+        <div class="bmi-result" id="bmiResult"><strong>—</strong><span>Enter your measurements above</span></div>
+        <p class="disclaimer">BMI is a screening measure, not a diagnosis. For health decisions, talk with a qualified healthcare professional.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title"><div><span class="eyebrow">TODAY</span><h2>Health Dashboard</h2></div><button class="more-btn">•••</button></div>
+        <div class="progress-item"><div><span>Daily activity</span><strong>68%</strong></div><div class="progress"><i style="width:68%"></i></div></div>
+        <div class="progress-item"><div><span>Water intake</span><strong>5 / 8 glasses</strong></div><div class="progress"><i style="width:63%"></i></div></div>
+        <div class="progress-item"><div><span>Medicine adherence</span><strong>3 / 3</strong></div><div class="progress"><i style="width:100%"></i></div></div>
+        <div class="tip"><span>💡</span><div><strong>Daily wellness tip</strong><p>Take short movement breaks when you've been sitting for a long time.</p></div></div>
+      </article>
+    </section>
+
+    <section class="panel" id="appointments">
+      <div class="panel-title"><div><span class="eyebrow">SCHEDULE</span><h2>Appointments</h2></div><button class="btn primary" id="openAppointment">+ New appointment</button></div>
+      <div class="appointment-card">
+        <div class="date-box"><strong>04</strong><span>SEP</span></div>
+        <div class="appointment-main"><div class="doctor-avatar">SL</div><div><strong>Dr. Sarah Lee</strong><span>General Practitioner · CityCare Clinic</span><small>10:30 AM · Consultation</small></div></div>
+        <span class="status upcoming">Upcoming</span>
+        <button class="cancel-btn" data-cancel>Cancel</button>
+      </div>
+      <div id="appointmentList"></div>
+    </section>
+
+    <section class="section-grid">
+      <article class="panel" id="medicines">
+        <div class="panel-title"><div><span class="eyebrow">MEDICATIONS</span><h2>Medicine Management</h2></div><button class="btn small secondary" id="addMedicine">+ Add</button></div>
+        <div class="medicine-list" id="medicineList">
+          <div class="medicine"><div class="medicine-icon">💊</div><div><strong>Vitamin D</strong><span>1 tablet · Morning</span></div><label class="check"><input type="checkbox" checked><span></span></label></div>
+          <div class="medicine"><div class="medicine-icon">💧</div><div><strong>Prescribed medicine</strong><span>1 dose · After breakfast</span></div><label class="check"><input type="checkbox"><span></span></label></div>
+          <div class="medicine"><div class="medicine-icon">🌿</div><div><strong>Daily supplement</strong><span>1 capsule · Evening</span></div><label class="check"><input type="checkbox"><span></span></label></div>
+        </div>
+      </article>
+
+      <article class="panel" id="reminders">
+        <div class="panel-title"><div><span class="eyebrow">STAY ON TRACK</span><h2>Reminders</h2></div><button class="btn small secondary" id="addReminder">+ Add</button></div>
+        <div class="reminder-list" id="reminderList">
+          <div class="reminder"><span class="dot green"></span><div><strong>Take morning medicine</strong><span>Today · 8:00 AM</span></div><button class="done-btn">✓</button></div>
+          <div class="reminder"><span class="dot blue-dot"></span><div><strong>Drink water</strong><span>Today · 12:00 PM</span></div><button class="done-btn">✓</button></div>
+          <div class="reminder"><span class="dot purple-dot"></span><div><strong>Evening medicine</strong><span>Today · 8:00 PM</span></div><button class="done-btn">✓</button></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="records">
+      <div class="panel-title"><div><span class="eyebrow">MY INFORMATION</span><h2>Health Records</h2></div><button class="btn small secondary" id="addRecord">+ Add record</button></div>
+      <div class="records-table">
+        <div class="record-row head"><span>Date</span><span>Record</span><span>Provider</span><span>Status</span></div>
+        <div class="record-row"><span>Aug 18, 2026</span><span><strong>Routine check-up</strong><small>Vitals & general consultation</small></span><span>CityCare Clinic</span><span class="status completed">Completed</span></div>
+        <div class="record-row"><span>Jul 22, 2026</span><span><strong>Blood test</strong><small>Routine laboratory screening</small></span><span>HealthLab</span><span class="status completed">Completed</span></div>
+        <div class="record-row"><span>Jun 11, 2026</span><span><strong>Dental visit</strong><small>Routine dental examination</small></span><span>Smile Dental</span><span class="status completed">Completed</span></div>
+      </div>
+    </section>
+
+    <section class="profile-section" id="profile">
+      <article class="panel profile-card">
+        <div class="profile-header"><div class="big-avatar" id="bigAvatar">A</div><div><span class="eyebrow">USER PROFILE</span><h2 id="profileName">Alex Morgan</h2><p id="profileEmail">alex@example.com</p></div><button class="btn small secondary" id="editProfile">Edit profile</button></div>
+        <div class="profile-details"><div><span>Age</span><strong id="profileAge">24</strong></div><div><span>Height</span><strong id="profileHeight">170 cm</strong></div><div><span>Weight</span><strong id="profileWeight">65 kg</strong></div><div><span>Emergency contact</span><strong>Not added</strong></div></div>
+      </article>
+    </section>
+  </main>
+
+  <footer><div><span class="brand-mark">✚</span> <strong>CareFlow</strong></div><span>Demo healthcare management interface · Not a medical device</span></footer>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box"><button class="close" id="closeModal">×</button><span class="eyebrow" id="modalEyebrow">NEW</span><h2 id="modalTitle">Add item</h2><div id="modalBody"></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
